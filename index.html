@@ -64,3 +64,5 @@ window.earn=async(a)=>{balance+=a;updateBalanceUI();if(auth.currentUser)await up
 window.withdraw=()=>{if(balance>=1000){alert('Withdraw request sent!');}else{alert('You need ₦1,000 to withdraw. You have ₦'+balance)}};
 window.addGoal=async()=>{const t=goalInput.value.trim();if(!t)return;const li=document.createElement('li');li.style.cssText='background:#fff3e0;padding:10px;margin:5px 0;border-radius:8px';li.innerText='🎯 '+t;goalList.appendChild(li);goalInput.value='';if(auth.currentUser)await updateDoc(doc(db,'users',auth.currentUser.uid),{goals:arrayUnion(t)})};
 onAuthStateChanged(auth,async(u)=>{if(u){headerUser.innerText=u.displayName||'User';userName.innerText=u.displayName||'User';const s=await getDoc(doc(db,'users',u.uid));if(s.exists()){balance=s.data().balance||0;updateBalanceUI();(s.data().goals||[]).forEach(t=>{const li=document.createElement('li');li.style.cssText='background:#fff3e0;padding:10px;margin:5px 0;border-radius:8px';li.innerText='🎯 '+t;goalList.appendChild(li)})}show('page-dash')}else{headerUser.innerText='
+</script>
+</body></html>
