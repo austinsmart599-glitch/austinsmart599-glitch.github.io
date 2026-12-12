@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Everyday Aims</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0f172a;color:white}
+.box{max-width:400px;margin:80px auto;background:#1e293b;padding:30px;border-radius:20px;text-align:center}
+.box h1{color:#22c55e}
+.box p{color:#94a3b8;margin:10px 0}
+input{width:100%;padding:14px;background:#0f172a;border:1px solid #334155;color:white;border-radius:10px;margin:15px 0}
+button{width:100%;background:#22c55e;color:#000;border:none;padding:14px;border-radius:10px;font-weight:800;font-size:16px}
+#admin{display:none;max-width:900px;margin:0 auto;padding:20px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top button{width:auto;background:#ef4444;color:white;padding:8px 15px}
+.card{background:#1e293b;padding:20px;border-radius:15px;margin-top:20px;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="login" class="box">
+<h1>Everyday Aims</h1>
+<p>Admin Login Only</p>
+<input type="password" id="pass" placeholder="Enter Admin Password">
+<button onclick="doLogin()">LOGIN AS ADMIN</button>
+<p id="err" style="color:#f87171"></p>
+<p style="font-size:12px">Password: admin123</p>
+</div>
+
+<div id="admin">
+<div class="top"><h1>🛡️ Everyday Aims Admin</h1><button onclick="location.reload()">Logout</button></div>
+<div class="card"><h3>TOTAL USERS</h3><h1 id="users">0</h1><p>Connect Firebase later to see real users</p></div>
+<div class="card"><h3>STATUS</h3><p>✅ Login Working - Admin Dashboard Open</p></div>
+</div>
+
+<script>
+function doLogin(){
+var p=document.getElementById('pass').value;
+if(p==="admin123"){
+document.getElementById('login').style.display='none';
+document.getElementById('admin').style.display='block';
+}else{
+document.getElementById('err').innerText='Wrong password! Try admin123';
+}
+}
+</script>
+</body>
+</html>
