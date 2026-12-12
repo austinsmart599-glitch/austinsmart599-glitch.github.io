@@ -46,6 +46,9 @@ input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8
 <button class="btn-outline" onclick="logout()">Logout</button></div>
 <div class="card"><h3>My Goals 🎯</h3>
 <input id="
+ <script>
+window.show=function(id){['page-home','page-signup','page-login','page-dash'].forEach(function(p){document.getElementById(p).classList.add('hidden')});document.getElementById(id).classList.remove('hidden')};
+</script> 
   <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged,updateProfile} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
