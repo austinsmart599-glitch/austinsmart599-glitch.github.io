@@ -5,95 +5,154 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Everyday Aims - everydayaims.com</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#f4f6fb;color:#111}
 header{background:#111;color:#fff;padding:15px 20px;display:flex;justify-content:space-between;align-items:center}
 header b{font-size:22px} header b span{color:#00c853}
-button{cursor:pointer;border:0;border-radius:10px;padding:12px 18px;font-weight:700}
-.btn-green{background:#00c853;color:#fff;width:100%}
-.btn-dark{background:#111;color:#fff}
-.btn-outline{background:#fff;border:2px solid #111;width:100%}
-.container{max-width:480px;margin:0 auto;padding:15px}
-.card{background:#fff;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+header small{color:#ccc}
+.container{max-width:480px;margin:auto;padding:15px}
+.card{background:#fff;border-radius:15px;padding:18px;margin-bottom:15px;box-shadow:0 2px 8px #ddd}
+.btn-green{background:#00c853;color:#fff;width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;font-size:16px;cursor:pointer;margin-top:10px}
+.btn-dark{background:#111;color:#fff;width:100%;padding:13px;border:none;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:10px}
+.btn-outline{background:#fff;border:2px solid #111;width:100%;padding:12px;border-radius:10px;font-weight:bold;cursor:pointer;margin-top:10px}
+input{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
 .hidden{display:none}
-input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:10px}
 .balance{font-size:32px;font-weight:800}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.coin{width:140px;height:140px;border-radius:50%;background:gold;font-size:60px;border:5px solid #ff9800;margin:15px auto;display:flex;align-items:center;justify-content:center}
-.progress{height:10px;background:#eee;border-radius:20px;overflow:hidden}
+.progress{height:10px;background:#eee;border-radius:10px;overflow:hidden}
 .progress div{height:100%;background:#00c853;width:0%}
-.small{font-size:13px;color:#666}
-.tag{background:#e8f5e9;color:#00a344;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.tag{background:#e8f5e9;color:#00a344;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+small{font-size:13px;color:#666}
 </style>
 </head>
 <body>
-<header><b>Everyday <span>Aims</span></b><small>everydayaims.com</small></header>
-<div class="container">
+<header><b>Everyday <span>Aims</span></b><small id="headerUser">everydayaims.com</small></header>
+<!-- HOME -->
 <div id="page-home">
-  <div class="card"><span class="tag">TRUSTED • DAILY EARNINGS</span>
-  <h1 style="margin:12px 0">Play Games. Watch Ads. Refer Friends. Earn Real Cash.</h1>
-  <p class="small">Sign up on Everyday Aims and get ₦100 Welcome Bonus instantly.</p>
-  <br><button class="btn-green" onclick="show('page-signup')">Sign Up Free - Get ₦100</button><br><br>
-  <button class="btn-outline" onclick="show('page-login')">Login</button></div>
-  <div class="card"><h3>How It Works</h3><br><p>1. Sign Up & Get ₦100 Bonus<br>2. Play Games, Watch Ads, Refer Friends<br>3. Reach ₦1,000 and Withdraw to Opay / Bank</p></div>
-  <div class="card grid"><div><b>₦10</b><br><span class="small">Watch Ad</span></div><div><b>₦20</b><br><span class="small">Play Game</span></div><div><b>₦20</b><br><span class="small">Refer 1 Friend</span></div><div><b>₦100</b><br><span class="small">Refer 5 Friends Bonus</span></div></div>
-  <div class="card"><h3>Minimum Withdrawal: ₦1,000</h3><p class="small">Payment in 24-48 hours. Opay / Palmpay / Bank Transfer.</p></div>
+<div class="card"><span class="tag">TRUSTED • DAILY EARNINGS</span>
+<h1 style="margin:12px 0">Play Games. Watch Ads. Reach Your Aim.</h1>
+<p><small>Sign up on Everyday Aims and get rewarded for small daily actions.</small></p>
+<button class="btn-green" onclick="show('page-signup')">Get Started</button>
+<button class="btn-outline" onclick="show('page-login')">Login</button>
 </div>
+<div class="card"><h3>How It Works</h3><br><p>1. Create account<br>2. Play games / Watch ads<br>3. Earn coins<br>4. Withdraw at ₦1,000</p></div>
+<div class="card"><h3>Minimum Withdrawal: ₦1,000</h3><p><small>Reach ₦1,000 balance to withdraw.</small></p></div>
+</div>
+
+<!-- SIGNUP -->
 <div id="page-signup" class="hidden">
-  <div class="card"><h2>Create Account</h2><p class="small">Everyday Aims - Get ₦100 Welcome Bonus</p>
-  <input id="su-name" placeholder="Full Name"><input id="su-phone" placeholder="Phone Number"><input id="su-email" placeholder="Email"><input id="su-pass" type="password" placeholder="Password"><input id="su-ref" placeholder="Referral Code (Optional)">
-  <button class="btn-green" onclick="signup()">Create Account</button><br><br><button class="btn-outline" onclick="show('page-home')">Back</button></div>
+<div class="card"><h2>Create Account</h2>
+<input id="suName" placeholder="Full Name">
+<input id="suEmail" type="email" placeholder="Email">
+<input id="suPassword" type="password" placeholder="Password (6+ characters)">
+<button class="btn-green" onclick="signup()">Create Account</button>
+<button class="btn-outline" onclick="show('page-login')">Already have account? Login</button>
+<p id="suMsg" style="color:red;text-align:center"></p>
 </div>
+</div>
+
+<!-- LOGIN -->
 <div id="page-login" class="hidden">
-  <div class="card"><h2>Login</h2><p class="small">Everyday Aims</p><input id="li-email" placeholder="Email"><input id="li-pass" type="password" placeholder="Password"><button class="btn-green" onclick="login()">Login</button><br><br><button class="btn-outline" onclick="show('page-home')">Back</button></div>
-</div><div id="page-dash" class="hidden">
-  <div class="card"><p class="small">Welcome to Everyday Aims, <b id="userName">User</b></p><p class="small">Your Balance</p><div class="balance">₦<span id="bal">0</span></div><p class="small">Total Earned: ₦<span id="total">0</span> • Tasks: <span id="tasks">0</span> • Referrals: <span id="refs">0</span>/5</p><br><p class="small">Refer 5 people to unlock ₦100 Bonus</p><div class="progress"><div id="refBar"></div></div></div>
-  <div class="grid">
-    <button class="btn-dark" onclick="show('page-game')">🎮 Play Game<br><small>Earn ₦20</small></button>
-    <button class="btn-dark" onclick="show('page-ad')">📺 Watch Ad<br><small>Earn ₦10</small></button>
-    <button class="btn-dark" onclick="show('page-refer')">👥 Refer & Earn<br><small>Earn ₦200</small></button>
-    <button class="btn-dark" onclick="show('page-withdraw')">💰 Withdraw<br><small>Min ₦1,000</small></button>
-  </div><br>
-  <div class="card" style="text-align:center"><p class="small">Advertisement</p><!-- PASTE ADSTERRA BANNER HERE --></div>
-  <div class="card"><h3>Daily Tasks</h3><p>Daily Check-in - ₦10 <button onclick="claimTask(10,'Check-in')">Claim</button></p><p>Share on WhatsApp - ₦10 <button onclick="claimTask(10,'Share')">Claim</button></p><p>Play 3 Games - ₦30 Bonus <button onclick="show('page-game')">Start</button></p><p>Watch 5 Ads - ₦20 Bonus <button onclick="show('page-ad')">Start</button></p></div>
-  <button class="btn-outline" onclick="logout()">Logout</button>
+<div class="card"><h2>Login</h2>
+<input id="liEmail" type="email" placeholder="Email">
+<input id="liPassword" type="password" placeholder="Password">
+<button class="btn-green" onclick="login()">Login</button>
+<button class="btn-outline" onclick="show('page-signup')">No account? Sign up</button>
+<p id="liMsg" style="color:red;text-align:center"></p>
 </div>
-<div id="page-game" class="hidden">
-  <div class="card" style="text-align:center"><h2>Tap Game</h2><p class="small">Tap the coin in 30 seconds. Earn ₦20</p><p>Time: <b id="timer">30</b> • Score: <b id="score">0</b></p><div class="coin" onclick="tap()">🪙</div><button class="btn-green" onclick="startGame()">Start Game</button><p id="gameMsg" class="small"></p><br><button class="btn-outline" onclick="show('page-dash')">Back to Dashboard</button></div>
+<!-- DASHBOARD -->
+<div id="page-dash" class="hidden">
+<div class="card"><p><small>Welcome, <b id="userName">User</b></small></p>
+<p><small>Your Balance</small></p><div class="balance">₦<span id="balance">0</span></div>
+<div class="progress"><div id="prog"></div></div>
+<p><small id="progText">₦0 / ₦1,000 to withdraw</small></p>
+<button class="btn-green" onclick="earn(50)">🎮 Play Game +₦50</button>
+<button class="btn-dark" onclick="earn(20)">📺 Watch Ad +₦20</button>
+<button class="btn-outline" onclick="withdraw()">💸 Withdraw</button>
+<button class="btn-outline" onclick="logout()">Logout</button>
 </div>
-<div id="page-ad" class="hidden">
-  <div class="card" style="text-align:center"><h2>Watch Ad - Earn ₦10</h2><p class="small">Max 10 ads per day. Watch fully to earn.</p><br><button class="btn-green" onclick="watchAd()">Watch Ad Now</button><p id="adMsg" class="small"></p><br><button id="claimAdBtn" class="btn-dark hidden" onclick="claimAd()">Claim ₦10</button><br><button class="btn-outline" onclick="show('page-dash')">Back</button></div>
+<div class="card"><h3>My Goals 🎯</h3>
+<input id="goalInput" placeholder="Type your goal for today...">
+<button class="btn-green" onclick="addGoal()">+ Add Goal</button>
+<ul id="goalList" style="list-style:none;margin-top:10px"></ul>
 </div>
-<div id="page-refer" class="hidden">
-  <div class="card"><h2>Refer & Earn</h2><p class="small">Your friend gets ₦50, you get ₦20. Refer 5 = Extra ₦100</p><br><input id="refLink" readonly value="https://everydayaims.com/?ref=EA123"><button class="btn-green" onclick="copyRef()">Copy Link</button><br><br><button class="btn-dark" onclick="simulateRefer()">Simulate 1 Friend Joined (+₦20)</button><p class="small" id="refMsg"></p><p class="small">Total for 5 referrals = ₦20 x 5 = ₦100 + Extra ₦100 = ₦200</p><br><button class="btn-outline" onclick="show('page-dash')">Back</button></div>
 </div>
-<div id="page-withdraw" class="hidden">
-  <div class="card"><h2>Withdraw</h2><p>Balance: ₦<span class="bal2">0</span> • Minimum: ₦1,000</p><p id="wdMsg" class="small"></p><select id="wd-method"><option>Opay</option><option>Palmpay</option><option>Bank Transfer</option></select><input id="wd-acc" placeholder="Account Number"><input id="wd-name" placeholder="Account Name"><input id="wd-amt" placeholder="Amount - e.g. 1000"><button class="btn-green" onclick="requestWithdraw()">Request Withdrawal</button><br><br><h3>History</h3><p class="small" id="wdHistory">No withdrawals yet.</p><br><button class="btn-outline" onclick="show('page-dash')">Back</button></div>
-</div>
-</div><script>
-const MY_SMARTLINK = "https://www.profitablecpmrate.com/PASTE-YOUR-ADSTERRA-SMARTLINK-HERE";
-let balance = parseInt(localStorage.getItem('ea_bal')||'0');
-let total = parseInt(localStorage.getItem('ea_total')||'0');
-let tasks = parseInt(localStorage.getItem('ea_tasks')||'0');
-let refs = parseInt(localStorage.getItem('ea_refs')||'0');
-let score=0, timeLeft=30, gameTimer=null, playing=false;
-function save(){localStorage.setItem('ea_bal',balance);localStorage.setItem('ea_total',total);localStorage.setItem('ea_tasks',tasks);localStorage.setItem('ea_refs',refs);updateUI();}
-function updateUI(){document.querySelectorAll('#bal').forEach(e=>e.textContent=balance);document.querySelectorAll('.bal2').forEach(e=>e.textContent=balance);document.getElementById('total').textContent=total;document.getElementById('tasks').textContent=tasks;document.getElementById('refs').textContent=refs;document.getElementById('refBar').style.width=(refs/5*100)+'%';}
-function show(id){document.querySelectorAll('.container > div').forEach(d=>d.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');updateUI();window.scrollTo(0,0);}
-function signup(){let n=document.getElementById('su-name').value;if(!n){alert('Enter name');return;}localStorage.setItem('ea_name',n);if(balance==0){balance=100;total=100;}document.getElementById('userName').textContent=n;save();show('page-dash');alert('Welcome to Everyday Aims! ₦100 Welcome Bonus added.');}
-function login(){document.getElementById('userName').textContent=localStorage.getItem('ea_name')||'User';show('page-dash');}
-function logout(){show('page-home');}
-function claimTask(amt,label){balance+=amt;total+=amt;tasks++;save();alert('You earned ₦'+amt+' for '+label);}
-function tap(){if(!playing) return;score++;document.getElementById('score').textContent=score;}
-function startGame(){score=0;timeLeft=30;playing=true;document.getElementById('score').textContent=0;document.getElementById('timer').textContent=30;document.getElementById('gameMsg').textContent='Game started! Tap fast!';clearInterval(gameTimer);gameTimer=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=timeLeft;if(timeLeft<=0){clearInterval(gameTimer);playing=false;document.getElementById('gameMsg').innerHTML='Game over! Score: '+score+'.<br><button class="btn-green" onclick="claimGame()">Watch Ad To Claim ₦20</button>';}},1000);}
-function claimGame(){window.open(MY_SMARTLINK,'_blank');balance+=20;total+=20;tasks++;save();alert('₦20 added!');show('page-dash');}
-function watchAd(){window.open(MY_SMARTLINK,'_blank');document.getElementById('adMsg').textContent='Ad opened! Watch it for 15 seconds, then come back and click Claim.';setTimeout(()=>{document.getElementById('adMsg').textContent='Ad watched! Click Claim.';document.getElementById('claimAdBtn').classList.remove('hidden');},3000);}
-function claimAd(){balance+=10;total+=10;tasks++;save();document.getElementById('claimAdBtn').classList.add('hidden');document.getElementById('adMsg').textContent='₦10 added to your balance!';}
-function copyRef(){let i=document.getElementById('refLink');i.select();document.execCommand('copy');alert('Referral link copied!');}
-function simulateRefer(){refs++;balance+=20;total+=20;if(refs==5){balance+=100;total+=100;document.getElementById('refMsg').textContent='Wow! 5 referrals! Extra ₦100 Bonus added! Total referral earnings: ₦200';}else{document.getElementById('refMsg').textContent='Friend joined! +₦20 added. You have '+refs+'/5';}save();}
-function requestWithdraw(){if(balance<1000){document.getElementById('wdMsg').textContent='You need ₦'+(1000-balance)+' more to withdraw. Play games and refer friends to reach ₦1,000.';return;}document.getElementById('wdMsg').textContent='Withdrawal request sent! Status: Pending. You will be paid in 24-48 hours.';document.getElementById('wdHistory').textContent='₦'+document.getElementById('wd-amt').value+' - Pending - Today';}
-updateUI();
-let savedName=localStorage.getItem('ea_name');if(savedName) document.getElementById('userName').textContent=savedName;
+
+</div>      <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, where, setDoc, getDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAgPJ5vyhEeD5lcEijffIzQ8icuu_Zv59w",
+  authDomain: "everydayaim-83a05.firebaseapp.com",
+  projectId: "everydayaim-83a05",
+  storageBucket: "everydayaim-83a05.firebasestorage.app",
+  messagingSenderId: "988815821805",
+  appId: "1:988815821805:web:1af87178eb83b2430435e4"
+};
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+let currentBalance = 0;
+
+window.show = (id) => {
+  ['page-home','page-signup','page-login','page-dash'].forEach(p=>document.getElementById(p).classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+};
+window.signup = async () => {
+  try {
+    const cred = await createUserWithEmailAndPassword(auth, suEmail.value, suPassword.value);
+    await setDoc(doc(db,"users",cred.user.uid), { name: suName.value, email: suEmail.value, balance: 0 });
+    suMsg.innerText="Account created! Logging you in...";
+  } catch(e){ suMsg.innerText=e.message; }
+};
+window.login = async () => {
+  try { await signInWithEmailAndPassword(auth, liEmail.value, liPassword.value); }
+  catch(e){ liMsg.innerText=e.message; }
+};
+window.logout = async () => { await signOut(auth); show('page-home'); };
+window.earn = async (amt) => {
+  currentBalance += amt;
+  await updateDoc(doc(db,"users",auth.currentUser.uid), { balance: currentBalance });
+  updateBalanceUI();
+};
+window.withdraw = () => {
+  if(currentBalance < 1000) alert("You need ₦1,000 to withdraw. You have ₦"+currentBalance);
+  else alert("Withdrawal request sent! We will contact you.");
+};
+window.addGoal = async () => {
+  if(!goalInput.value) return;
+  await addDoc(collection(db,"goals"), { text: goalInput.value, uid: auth.currentUser.uid, created: Date.now() });
+  goalInput.value=""; loadGoals();
+};
+async function loadGoals(){
+  goalList.innerHTML="";
+  const q = query(collection(db,"goals"), where("uid","==",auth.currentUser.uid));
+  const snap = await getDocs(q);
+  snap.forEach(d=>{
+    const li=document.createElement("li");
+    li.style.cssText="background:#fff3e0;padding:10px;margin:5px 0;border-radius:8px;display:flex;justify-content:space-between";
+    li.innerHTML=`<span>${d.data().text}</span> <span style="cursor:pointer" onclick="delGoal('${d.id}')">❌</span>`;
+    goalList.appendChild(li);
+  });
+}
+window.delGoal = async (id) => { await deleteDoc(doc(db,"goals",id)); loadGoals(); };
+function updateBalanceUI(){
+  document.getElementById('balance').innerText=currentBalance;
+  let pct = Math.min(100, (currentBalance/1000)*100);
+  document.getElementById('prog').style.width=pct+"%";
+  document.getElementById('progText').innerText="₦"+currentBalance+" / ₦1,000 to withdraw";
+}
+onAuthStateChanged(auth, async (user)=>{
+  if(user){
+    const snap = await getDoc(doc(db,"users",user.uid));
+    let name = user.email;
+    if(snap.exists()){ currentBalance = snap.data().balance || 0; name = snap.data().name || user.email; }
+    document.getElementById('userName').innerText=name;
+    document.getElementById('headerUser').innerText=name;
+    updateBalanceUI(); loadGoals(); show('page-dash');
+  } else { show('page-home'); }
+});
 </script>
 </body>
-</html>
+</html>                                                        </div><div class="container">
