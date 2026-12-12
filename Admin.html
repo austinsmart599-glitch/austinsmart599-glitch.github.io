@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Everyday Aims</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#0f172a;color:white;min-height:100vh}
+.topbar{background:#1e293b;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.topbar h1{font-size:20px;color:#22c55e}
+.topbar button{background:#ef4444;color:white;border:none;padding:8px 15px;border-radius:8px;cursor:pointer}
+.container{max-width:1100px;margin:0 auto;padding:20px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;margin-bottom:20px}
+.card{background:#1e293b;padding:20px;border-radius:15px;text-align:center}
+.card h3{font-size:13px;color:#94a3b8}
+.card p{font-size:28px;font-weight:800;margin-top:5px}
+.card.green p{color:#22c55e}.card.yellow p{color:#facc15}.card.blue p{color:#38bdf8}.card.red p{color:#f87171}
+.tabs{display:flex;gap:10px;margin-bottom:20px;overflow-x:auto}
+.tab{background:#1e293b;border:none;color:white;padding:10px 18px;border-radius:20px;cursor:pointer;white-space:nowrap}
+.tab.active{background:#22c55e;color:#000;font-weight:700}
+.section{background:#1e293b;border-radius:15px;padding:20px;margin-bottom:20px}
+.section h2{font-size:18px;margin-bottom:15px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:10px;color:#94a3b8;border-bottom:1px solid #334155}
+td{padding:12px 10px;border-bottom:1px solid #334155}
+.btn{border:none;padding:6px 12px;border-radius:6px;cursor:pointer;font-weight:600;margin-right:5px}
+.btn-approve{background:#22c55e;color:#000}
+.btn-reject{background:#ef4444;color:white}
+.btn-view{background:#38bdf8;color:#000}
+input,select{width:100%;padding:12px;background:#0f172a;border:1px solid #334155;color:white;border-radius:10px;margin-bottom:10px}
+.login-box{max-width:400px;margin:80px auto;background:#1e293b;padding:30px;border-radius:20px;text-align:center}
+.login-box h1{color:#22c55e;margin-bottom:10px}
+.login-box p{color:#94a3b8;margin-bottom:20px;font-size:14px}
+.login-btn{width:100%;background:#22c55e;color:#000;border:none;padding:14px;border-radius:10px;font-weight:800;font-size:16px;cursor:pointer}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="loginPage">
+<div class="login-box">
+<h1>Everyday Aims</h1>
+<p>Admin Login Only</p>
+<input type="password" id="adminPass" placeholder="Enter Admin Password">
+<button class="login-btn" onclick="login()">LOGIN AS ADMIN</button>
+<p id="loginError" style="color:#f87171;margin-top:10px"></p>
+<p style="margin-top:15px;font-size:12px">Default password: admin123<br>Change it in code after login</p>
+</div>
+</div>
+<div id="adminPage" class="hidden">
+<div class="topbar">
+<h1>🛡️ Everyday Aims Admin</h1>
+<button onclick="logout()">Logout</button>
+</div>
+<div class="container">
+<div class="stats">
+<div class="card green"><h3>TOTAL USERS</h3><p id="totalUsers">0</p></div>
+<div class="card yellow"><h3>PENDING WITHDRAWALS</h3><p id="pendingWithdraw">0</p></div>
+<div class="card blue"><h3>TOTAL COINS PAID</h3><p id="totalCoins">0</p></div>
+<div class="card red"><h3>PENDING TASKS</h3><p id="pendingTasks">0</p></div>
+</div>
+<div class="tabs">
+<button class="tab active" onclick="showTab('users',this)">👥 Users</button>
+<button class="tab" onclick="showTab('withdraw',this)">💸 Withdrawals</button>
+<button class="tab" onclick="showTab('tasks',this)">✅ Tasks</button>
+<button class="tab" onclick="showTab('settings',this)">⚙️ Settings</button>
+</div>
+<div id="tab-users" class="section">
+<h2>All Users</h2>
+<table>
+<tr><th>Name</th><th>Email</th><th>Coins</th><th>Action</th></tr>
+<tbody id="usersTable"></tbody>
+</table>
+</div><div id="tab-withdraw" class="section hidden">
+<h2>Withdrawal Requests</h2>
+<table>
+<tr><th>User</th><th>Amount</th><th>Method</th><th>Status</th><th>Action</th></tr>
+<tbody id="withdrawTable"></tbody>
+</table>
+</div>
+<div id="tab-tasks" class="section hidden">
+<h2>Task Submissions</h2>
+<table>
+<tr><th>User</th><th>Task</th><th>Proof</th><th>Action</th></tr>
+<tbody id="tasksTable"></tbody>
+</table>
+</div>
+<div id="tab-settings" class="section hidden">
+<h2>App Settings</h2>
+<label>Welcome Bonus (Coins)</label>
+<input type="number" id="setWelcome" value="500">
+<label>Coins per Task</label>
+<input type="number" id="setTaskCoins" value="50">
+<label>Minimum Withdrawal (Coins)</label>
+<input type="number" id="setMinWithdraw" value="5000">
+<label>Admin Password</label>
+<input type="text" id="setAdminPass" value="admin123">
+<button class="login-btn" onclick="saveSettings()">SAVE SETTINGS</button>
+<p id="saveMsg" style="color:#22c55e;margin-top:10px"></p>
+</div>
+</div>
+</div>
+<script>
+let ADMIN_PASS = localStorage.getItem('ea_admin_pass') || 'admin123';
+function login(){
+let p=document.getElementById('adminPass').value;
+if(p===ADMIN_PASS){
+document.getElementById('loginPage').classList.add('hidden');
+document.getElementById('adminPage').classList.remove('hidden');
+loadData();
+}else{
+document.getElementById('loginError').innerText='Wrong password! Try admin123';
+}
+}
+function logout(){location.reload();}
+function showTab(name,btn){
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+btn.classList.add('active');
+['users','withdraw','tasks','settings'].forEach(id=>{
+document.getElementById('tab-'+id).classList.add('hidden');
+});
+document.getElementById('tab-'+name).classList.remove('hidden');
+}
+function loadData(){
+let users=JSON.parse(localStorage.getItem('ea_users')||'[]');
+let withdraws=JSON.parse(localStorage.getItem('ea_withdraws')||'[]');
+let tasks=JSON.parse(localStorage.getItem('ea_tasks')||'[]');
+if(users.length===0){
+users=[{name:'Demo User',email:'demo@test.com',coins:2500},{name:'Test Player',email:'test@test.com',coins:1200}];
+}
+document.getElementById('totalUsers').innerText=users.length;
+document.getElementById('pendingWithdraw').innerText=withdraws.filter(w=>w.status==='pending').length;
+document.getElementById('totalCoins').innerText=users.reduce((a,udocument.getElementById('pendingTasks').innerText=tasks.filter(t=>t.status==='pending').length;
+let ut=document.getElementById('usersTable');
+ut.innerHTML=users.map((u,i)=>`<tr><td>${u.name}</td><td>${u.email}</td><td>${u.coins}</td><td><button class="btn btn-view" onclick="addCoins(${i})">+500</button></td></tr>`).join('');
+let wt=document.getElementById('withdrawTable');
+if(withdraws.length===0) wt.innerHTML='<tr><td colspan="5">No withdrawal requests yet - They will appear here when users request</td></tr>';
+else wt.innerHTML=withdraws.map((w,i)=>`<tr><td>${w.email}</td><td>${w.coins} coins</td><td>${w.method||'Bank'}</td><td>${w.status}</td><td><button class="btn btn-approve" onclick="approveWithdraw(${i})">Approve</button><button class="btn btn-reject" onclick="rejectWithdraw(${i})">Reject</button></td></tr>`).join('');
+let tt=document.getElementById('tasksTable');
+if(tasks.length===0) tt.innerHTML='<tr><td colspan="4">No task submissions yet</td></tr>';
+else tt.innerHTML=tasks.map((t,i)=>`<tr><td>${t.email}</td><td>${t.task}</td><td>${t.proof||'No proof'}</td><td><button class="btn btn-approve" onclick="approveTask(${i})">Approve</button></td></tr>`).join('');
+}
+function addCoins(i){alert('Added 500 coins to user '+i);}
+function approveWithdraw(i){alert('Withdrawal '+i+' Approved! Send payment manually');}
+function rejectWithdraw(i){alert('Withdrawal '+i+' Rejected');}
+function approveTask(i){alert('Task '+i+' Approved!');}
+function saveSettings(){
+ADMIN_PASS=document.getElementById('setAdminPass').value;
+localStorage.setItem('ea_admin_pass',ADMIN_PASS);
+document.getElementById('saveMsg').innerText='Settings Saved!';
+}
+</script>
+</body>
+</html>
