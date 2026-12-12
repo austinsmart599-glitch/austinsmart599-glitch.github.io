@@ -1,1 +1,112 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>EverydayAims</title><style>*{
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EverydayAims</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2}
+header{background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between}
+.container{max-width:480px;margin:auto;padding:12px}
+.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:12px}
+.btn-green{background:#00c853;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;margin:6px 0;font-weight:bold}
+.btn-dark{background:#111;color:#fff;border:0;padding:12px;width:100%;border-radius:8px;margin:6px 0}
+.btn-outline{background:#fff;border:1px solid #ccc;padding:12px;width:100%;border-radius:8px;margin:6px 0}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.balance{font-size:32px;font-weight:bold}
+.progress{background:#eee;height:10px;border-radius:10px;overflow:hidden}
+.progress div{background:#00c853;height:10px;width:0%}
+.hidden{display:none}
+</style></head>
+<body><header><b>EverydayAims</b><span id="headerUser"></span></header>
+<div class="container">
+<div id="page-home"><div class="card">
+<h1>Earn Money.<br>Hit Your Goals.</h1>
+<p>Complete tasks, play games, earn real rewards.</p>
+<button class="btn-green" onclick="show('page-signup')">Get Started</button>
+<button class="btn-outline" onclick="show('page-login')">Login</button>
+</div><div class="card"><h3>How It Works</h3>
+<p>🎯 Set Goals<br>🎮 Earn ₦50 Per Game<br>📺 Earn ₦20 Per Ad</p>
+</div></div>
+
+<div id="page-signup" class="hidden"><div class="card">
+<h2>Create Account</h2>
+<input id="suName" placeholder="Your Name">
+<input id="suEmail" placeholder="Email">
+<input id="suPass" type="password" placeholder="Password">
+<button class="btn-green" onclick="signup()">Create Account</button>
+<button class="btn-outline" onclick="show('page-login')">Already have account? Login</button>
+<p id="suMsg"></p></div></div>
+
+<div id="page-login" class="hidden"><div class="card">
+<h2>Login</h2>
+<input id="liEmail" placeholder="Email">
+<input id="liPass" type="password" placeholder="Password">
+<button class="btn-green" onclick="login()">Login</button>
+<button class="btn-outline" onclick="show('page-signup')">Create Account</button>
+<p id="liMsg"></p></div></div>
+
+<div id="page-dash" class="hidden"><div class="card">
+<p>Welcome, <b id="userName">User</b></p>
+<p>Your Balance</p><div class="balance">₦<span id="balance">0</span></div>
+<div class="progress"><div id="prog"></div></div>
+<p id="progText">₦0 / ₦1,000 to withdraw</p>
+<button class="btn-green" onclick="earn(50)">🎮 Play Game +₦50</button>
+<button class="btn-dark" onclick="earn(20)">📺 Watch Ad +₦20</button>
+<button class="btn-outline" onclick="withdraw()">💸 Withdraw</button>
+<button class="btn-outline" onclick="logout()">Logout</button>
+</div><div class="card"><h3>My Goals 🎯</h3>
+<input id="goalInput" placeholder="Type your goal for today...">
+<button class="btn-green" onclick="addGoal()">+ Add Goal</button>
+<ul id="goalList" style="list-style:none;padding:0"></ul>
+</div></div>
+</div>
+<script>
+function show(id){
+['page-home','page-signup','page-login','page-dash'].forEach(function(p){
+document.getElementById(p).classList.add('hidden')});
+document.getElementById(id).classList.remove('hidden')}
+var balance=parseInt(localStorage.getItem('ea_balance')||'0');
+var myGoals=JSON.parse(localStorage.getItem('ea_goals')||'[]');
+function updateUI(){
+document.getElementById('balance').innerText=balance;
+document.getElementById('prog').style.width=Math.min(100,balance/10)+'%';
+document.getElementById('progText').innerText='₦'+balance+' / ₦1,000 to withdraw';
+var l=document.getElementById('goalList');l.innerHTML='';
+myGoals.forEach(function(t){
+var li=document.createElement('li');
+li.style.cssText='background:#fff3e0;padding:10px;margin:5px 0;border-radius:8px';
+li.innerText='🎯 '+t;l.appendChild(li)})}
+function signup(){
+var n=document.getElementById('suName').value;
+var e=document.getElementById('suEmail').value;
+var p=document.getElementById('suPass').value;
+if(!n||!e||!p){document.getElementById('suMsg').innerText='Fill all fields';return}
+localStorage.setItem('ea_name',n);
+localStorage.setItem('ea_email',e);
+localStorage.setItem('ea_pass',p);
+document.getElementById('headerUser').innerText=n;
+document.getElementById('userName').innerText=n;
+updateUI();show('page-dash')}
+function login(){
+var e=document.getElementById('liEmail').value;
+var p=document.getElementById('liPass').value;
+if(e===localStorage.getItem('ea_email')&&p===localStorage.getItem('ea_pass')){
+var n=localStorage.getItem('ea_name')||'User';
+document.getElementById('headerUser').innerText=n;
+document.getElementById('userName').innerText=n;
+updateUI();show('page-dash')}
+else{document.getElementById('liMsg').innerText='Wrong email or password. Signup first.'}}
+function logout(){document.getElementById('headerUser').innerText='';show('page-home')}
+function earn(a){balance+=a;localStorage.setItem('ea_balance',balance);updateUI()}
+function withdraw(){
+if(balance>=1000){alert('Withdraw request sent!')}
+else{alert('You need ₦1,000. You have ₦'+balance)}}
+function addGoal(){
+var t=document.getElementById('goalInput').value.trim();
+if(!t)return;myGoals.push(t);
+localStorage.setItem('ea_goals',JSON.stringify(myGoals));
+document.getElementById('goalInput').value='';updateUI()}
+updateUI();
+if(localStorage.getItem('ea_name')){
+document.getElementById('headerUser').innerText=localStorage.getItem('ea_name');
+document.getElementById('userName').innerText=localStorage.getItem('ea_name')}
+</script></body></html>
