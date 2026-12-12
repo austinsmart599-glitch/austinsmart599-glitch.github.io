@@ -1,42 +1,43 @@
-body{background:#0f172a;color:white}
-.box{max-width:400px;margin:80px auto;background:#1e293b;padding:30px;border-radius:20px;text-align:center}
-.box h1{color:#22c55e}
-.box p{color:#94a3b8;margin:10px 0}
-input{width:100%;padding:14px;background:#0f172a;border:1px solid #334155;color:white;border-radius:10px;margin:15px 0}
-button{width:100%;background:#22c55e;color:#000;border:none;padding:14px;border-radius:10px;font-weight:800;font-size:16px}
-#admin{display:none;max-width:900px;margin:0 auto;padding:20px}
-.top{display:flex;justify-content:space-between;align-items:center}
-.top button{width:auto;background:#ef4444;color:white;padding:8px 15px}
-.card{background:#1e293b;padding:20px;border-radius:15px;margin-top:20px;text-align:center}
-</style>
-</head>
-<body>
-
-<div id="login" class="box">
-<h1>Everyday Aims</h1>
-<p>Admin Login Only</p>
-<input type="password" id="pass" placeholder="Enter Admin Password">
-<button onclick="doLogin()">LOGIN AS ADMIN</button>
-<p id="err" style="color:#f87171"></p>
-<p style="font-size:12px">Password: admin123</p>
-</div>
-
-<div id="admin">
-<div class="top"><h1>🛡️ Everyday Aims Admin</h1><button onclick="location.reload()">Logout</button></div>
-<div class="card"><h3>TOTAL USERS</h3><h1 id="users">0</h1><p>Connect Firebase later to see real users</p></div>
-<div class="card"><h3>STATUS</h3><p>✅ Login Working - Admin Dashboard Open</p></div>
-</div>
-
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin - EverydayAims</title>
+<style>
+body{margin:0;font-family:Arial;background:#f2f2f2}
+.container{max-width:600px;margin:auto;padding:12px}
+.card{background:#fff;padding:16px;border-radius:12px;margin-bottom:12px}
+.btn-green{background:#00c853;color:#fff;border:0;padding:10px;width:100%;border-radius:8px;margin:4px 0;font-weight:bold}
+.btn-dark{background:#111;color:#fff;border:0;padding:10px;width:100%;border-radius:8px;margin:4px 0}
+input{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border:1px solid #ddd;padding:8px;text-align:left}
+</style></head>
+<body><div class="container">
+<div id="admin-login"><div class="card">
+<h2>Admin Login</h2>
+<input id="adminPass" type="password" placeholder="Admin Password">
+<button class="btn-green" onclick="adminLogin()">Login</button>
+<p>Password is: <b>admin123</b></p><p id="adminMsg"></p></div></div>
+<div id="admin-main" class="hidden">
+<div class="card"><h2>Dashboard</h2>
+<p>Total Users: <b id="totalUsers">0</b></p>
+<p>Total Withdrawals: <b id="totalWd">0</b></p>
+<p>Pending: <b id="pendingWd">0</b></p>
+<button class="btn-dark" onclick="loadData()">Refresh</button></div>
+<div class="card"><h3>Users</h3><div id="usersList"></div></div>
+<div class="card"><h3>Withdrawals - Opay / PalmPay / Moniepoint</h3><div id="wdList"></div></div>
+</div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 <script>
-function doLogin(){
-var p=document.getElementById('pass').value;
-if(p==="admin123"){
-document.getElementById('login').style.display='none';
-document.getElementById('admin').style.display='block';
-}else{
-document.getElementById('err').innerText='Wrong password! Try admin123';
+var firebaseConfig={apiKey:"AIzaSyAgPJ5vyhEeD5lcEijffIzQ8icuu_Zv59w",authDomain:"everydayaim-83a05.firebaseapp.com",projectId:"everydayaim-83a05",storageBucket:"everydayaim-83a05.firebasestorage.app",messagingSenderId:"988815821805",appId:"1:988815821805:web:1af87178eb83b2430435e4"};
+firebase.initializeApp(firebaseConfig);var db=firebase.firestore();
+function adminLogin(){if(document.getElementById('adminPass').value==='admin123'){document.getElementById('admin-login').classList.add('hidden');document.getElementById('admin-main').classList.remove('hidden');loadData()}else{document.getElementById('adminMsg').innerText='Wrong password'}}
+function loadData(){
+db.collection('users').get().then(function(s){document.getElementById('totalUsers').innerText=s.size;var h='<table><tr><th>Name</th><th>Email</th><th>Balance</th></tr>';s.forEach(function(d){var u=d.data();h+='<tr><td>'+(u.name||'')+'</td><td>'+(u.email||'')+'</td><td>₦'+(u.balance||0)+'</td></tr>'});h+='</table>';document.getElementById('usersList').innerHTML=h});
+db.collection('withdrawals').orderBy('created','desc').get().then(function(s){document.getElementById('totalWd').innerText=s.size;var pend=0;var h='<table><tr><th>Name</th><th>Bank</th><th>Account</th><th>Amount</th><th>Status</th><th>Action</th></tr>';s.forEach(function(d){var w=d.data();if(w.status==='Pending')pend++;h+='<tr><td>'+(w.name||'')+'</td><td>'+(w.bank||'')+'</td><td>'+(w.account||'')+'</td><td>₦'+(w.amount||0)+'</td><td>'+(w.status||'')+'</td><td><button onclick="approveWd(\''+d.id+'\')">Approve</button> <button onclick="rejectWd(\''+d.id+'\')">Reject</button></td></tr>'});h+='</table>';document.getElementById('pendingWd').innerText=pend;document.getElementById('wdList').innerHTML=h});
 }
-}
-</script>
-</body>
-</html>
+function approveWd(id){db.collection('withdrawals').doc(id).update({status:'Approved'}).then(loadData)}
+function rejectWd(id){db.collection('withdrawals').doc(id).update({status:'Rejected'}).then(loadData)}
+</script></body></html>
