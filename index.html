@@ -50,7 +50,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-r
 <div class="progress"><div id="prog"></div></div>
 <p id="progText">₦0 / ₦1,000 to withdraw</p>
 <button class="btn-green" onclick="earn(50)">🎮 Play Game +₦50</button>
-<button class="btn-dark" onclick="earn(20)">📺 Watch Ad +₦20</button>
+<button class="btn-dark" id="watchBtn" onclick="watchAd()">📺 Watch Ad +₦20</button>
 <button class="btn-outline" onclick="show('page-withdraw')">💸 Withdraw - Opay / PalmPay / Moniepoint</button>
 <button class="btn-outline" onclick="show('page-ref')">👥 Refer & Earn +₦100</button>
 <button class="btn-outline" onclick="logout()">Logout</button>
@@ -145,5 +145,18 @@ if(localStorage.getItem('ea_name')){
 document.getElementById('headerUser').innerText=localStorage.getItem('ea_name');
 document.getElementById('userName').innerText=localStorage.getItem('ea_name')}
 </script>
-  <script data-cfasync="false" src="https://bauval.org/14/719ae5f682025b5f5c0b27fb3f2ba5d7"></script>
+ <script>
+function watchAd() {
+  window.open('https://asiafilm.org/4/62ad8a8e75e371066b5e164022fc36a0', '_blank');
+  let btn = document.getElementById('watchBtn');
+  btn.innerText = 'Watching Ad... Wait 15s';
+  btn.disabled = true;
+  setTimeout(function() {
+    earn(20);
+    btn.innerText = 'Watch Ad +₦20';
+    btn.disabled = false;
+  }, 15000);
+}
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/719ae5f682025b5f5c0b27fb3f2ba5d7"></script>
 </body></html>
