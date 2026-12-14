@@ -87,26 +87,6 @@ var l=document.getElementById('goalList');l.innerHTML='';
 myGoals.forEach(function(t){
 var li=document.createElement('li');
 li.style.cssText='background:#fff3e0;padding:10px;margin:5px 0;border-radius:8px';
-li.innerText='🎯 '+t;l.appendChild(li)})}
-function signup(){
-var n=document.getElementById('suName').value;
-var e=document.getElementById('suEmail').value;
-var p=document.getElementById('suPass').value;
-if(!n||!e||!p){document.getElementById('suMsg').innerText='Fill all fields';return}
-localStorage.setItem('ea_name',n);
-localStorage.setItem('ea_email',e);
-localStorage.setItem('ea_pass',p);
-document.getElementById('headerUser').innerText=n;
-document.getElementById('userName').innerText=n;
-updateUI();show('page-dash')}
-function login(){
-var e=document.getElementById('liEmail').value;
-var p=document.getElementById('liPass').value;
-if(e===localStorage.getItem('ea_email')&&p===localStorage.getItem('ea_pass')){
-var n=localStorage.getItem('ea_name')||'User';
-document.getElementById('headerUser').innerText=n;
-document.getElementById('userName').innerText=n;
-updateUI();show('page-dash')}
 else{document.getElementById('liMsg').innerText='Wrong email or password. Signup first.'}}
 function logout(){document.getElementById('headerUser').innerText='';show('page-home')}
 function earn(a){balance+=a;localStorage.setItem('ea_balance',balance);updateUI()}
