@@ -48,6 +48,13 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-r
 <p>Welcome, <b id="userName">User</b></p>
 <p>Your Balance</p><div class="balance">₦<span id="balance">0</span></div>
 <div class="progress"><div id="prog"></div></div>
+  <div id="gameArea" style="display:none; margin-top:10px;">
+  <p>Guess the lucky number (1 to 3) to win!</p>
+  <button onclick="checkGuess(1)">1</button>
+  <button onclick="checkGuess(2)">2</button>
+  <button onclick="checkGuess(3)">3</button>
+  <p id="gameMsg"></p>
+</div>
 <p id="progText">₦0 / ₦1,000 to withdraw</p>
 <button class="btn-green" onclick="earn(50)">🎮 Play Game +₦50</button>
 <button class="btn-dark" id="watchBtn" onclick="watchAd()">📺 Watch Ad +₦20</button>
