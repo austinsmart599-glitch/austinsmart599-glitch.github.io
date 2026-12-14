@@ -129,7 +129,24 @@ function doWithdraw(){
 var bank=document.getElementById('wdBank').value;
 var num=document.getElementById('wdNumber').value;
 var name=document.getElementById('wdName').value;
-var amt=parseInt(document.getElementById('wdAmount').value||'0');
+let luckyNumber = 0;
+function playGame(){
+  luckyNumber = Math.floor(Math.random()*3)+1;
+  document.getElementById('gameArea').style.display='block';
+  document.getElementById('gameMsg').innerText='Pick a number...';
+  document.getElementById('playBtn').disabled=true;
+}
+function checkGuess(n){
+  if(n === luckyNumber){
+    document.getElementById('gameMsg').innerText='You win! +₦60 added';
+    earn(60);
+  } else {
+    document.getElementById('gameMsg').innerText='Wrong! Try again tomorrow. Lucky was '+luckyNumber;
+  }
+  document.getElementById('playBtn').disabled=false;
+  setTimeout(()=>{ document.getElementById('gameArea').style.display='none'; }, 3000);
+}
+ var amt=parseInt(document.getElementById('wdAmount').value||'0');
 if(!num||!name||!amt){document.getElementById('wdMsg').innerText='Fill all fields';return}
 if(amt<1000){document.getElementById('wdMsg').innerText='Min is ₦1000';return}
 if(amt>balance){document.getElementById('wdMsg').innerText='You only have ₦'+balance;return}
