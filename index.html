@@ -72,7 +72,7 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-r
 </div>
 <script>
 function show(id){
-['page-ref','page-withdraw'].forEach(function(p){
+['page-home','page-dash','page-ref','page-withdraw']page-ref','page-withdraw'].forEach(function(p){
 document.getElementById(p).classList.add('hidden')});
 document.getElementById(id).classList.remove('hidden')}
 var balance=parseInt(localStorage.getItem('ea_balance')||'0');
