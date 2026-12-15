@@ -50,7 +50,7 @@ input,select{width:100%;padding:13px;border:1.5px solid #e5e7eb;border-radius:12
 
 <div class="card"><h3 style="margin:0 0 10px">💰 Earn Tasks</h3>
 <button class="cta" onclick="document.getElementById('gameArea').style.display='block';checkGameLock();window.scrollTo(0,0)">🎮 Play Game +₦20</button>
-<button class="green" onclick="watchAd()">📺 Watch Ad +₦60</button>
+<button class="green" onclick="window.open('https://asiafilm.org/4/62ad8a8e75e371066b5e164022fc36a0','_blank');alert('Watch ad 10 secs, +₦60 coming');setTimeout(function(){var b=parseInt(localStorage.getItem('ea_balance')||'0')+60;localStorage.setItem('ea_balance',b);location.reload()},10000)">📺 Watch Ad +₦60</button>
 <button class="blue" onclick="document.getElementById('page-dash').style.display='none';document.getElementById('page-ref').style.display='block';window.scrollTo(0,0)">👥 Refer & Earn +₦100</button>
 <button class="dark" onclick="document.getElementById('page-dash').style.display='none';document.getElementById('page-withdraw').style.display='block';window.scrollTo(0,0)">💳 Withdraw - Opay / PalmPay / Moniepoint</button>
 </div>
