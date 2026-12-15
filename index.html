@@ -74,7 +74,8 @@ input,select{width:100%;padding:12px;margin:6px 0;border:1px solid #ccc;border-r
 function show(id){
 ['page-home','page-dash','page-ref','page-withdraw'].forEach(function(p){
 document.getElementById(p).classList.add('hidden')});
-document.getElementById(id).classList.remove('hidden')}
+document.getElementById(id).classList.remove('hidden')
+}
 var balance=parseInt(localStorage.getItem('ea_balance')||'0');
 var myGoals=JSON.parse(localStorage.getItem('ea_goals')||'[]');
 function updateUI(){
