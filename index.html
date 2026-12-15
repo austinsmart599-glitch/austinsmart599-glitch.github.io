@@ -78,72 +78,51 @@ document.getElementById(id).classList.remove('hidden')
 }
 var balance=parseInt(localStorage.getItem('ea_balance')||'0');
 var myGoals=JSON.parse(localStorage.getItem('ea_goals')||'[]');
+var luckyNumber=0;
 function updateUI(){
-document.getElementById('balance').innerText=balance;
-document.getElementById('prog').style.width=Math.min(100,balance/10)+'%';
-document.getElementById('progText').innerText='₦'+balance+' / ₦1,000 to withdraw';
+document.getElementById('dashBalance').innerText='₦'+balance;
 if(document.getElementById('wdBalance')){document.getElementById('wdBalance').innerText=balance}
 var l=document.getElementById('goalList');l.innerHTML='';
 myGoals.forEach(function(t){
 var li=document.createElement('li');
-li.style.cssText='background:#fff3e0;padding:10px;margin:5px 0;border-radius:8px';
+li.style.cssText='background:#fff3e0;padding:10px;border-radius:8px;margin-bottom:6px';
+li.innerText=t;l.appendChild(li);
 });
 }
 function logout(){show('page-home')}
 function earn(a){balance+=a;localStorage.setItem('ea_balance',balance);updateUI()}
 function copyRef(){
-var l=document.getElementById('refLink');
-l.select();navigator.clipboard.writeText(l.value);
-document.getElementById('refMsg').innerText='Link copied! Share it on WhatsApp.'}
-  function doWithdraw(){
+var link=location.origin+location.pathname+'?ref='+Date.now();
+navigator.clipboard.writeText(link);
+document.getElementById('refMsg').innerText='Link copied: '+link;
+}
+function doWithdraw(){
 var bank=document.getElementById('wdBank').value;
 var num=document.getElementById('wdNumber').value;
 var name=document.getElementById('wdName').value;
-let luckyNumber = 0;
+var amt=parseInt(document.getElementById('wdAmount').value||'0');
+if(!num||!name||!amt){document.getElementById('wdMsg').innerText='Fill all fields';return}
+if(amt<1000){document.getElementById('wdMsg').innerText='Min is N1000';return}
+if(amt>balance){document.getElementById('wdMsg').innerText='You only have N'+balance;return}
+balance-=amt;localStorage.setItem('ea_balance',balance);updateUI();
+document.getElementById('wdMsg').innerText='Success! N'+amt+' to your '+bank;
+}
 function playGame(){
-  luckyNumber = Math.floor(Math.random()*3)+1;
-  document.getElementById('gameArea').style.display='block';
-  document.getElementById('gameMsg').innerText='Pick a number...';
-  document.getElementById('playBtn').disabled=true;
+luckyNumber=Math.floor(Math.random()*3)+1;
+document.getElementById('gameArea').style.display='block';
+document.getElementById('gameMsg').innerText='Pick a number...';
+document.getElementById('playBtn').disabled=true;
 }
 function checkGuess(n){
-  if(n === luckyNumber){
-    document.getElementById('gameMsg').innerText='You win! +₦60 added';
-    earn(60);
-  } else {
-    document.getElementById('gameMsg').innerText='Wrong! Try again tomorrow. Lucky was '+luckyNumber;
-  }
-  document.getElementById('playBtn').disabled=false;
-  setTimeout(()=>{ document.getElementById('gameArea').style.display='none'; }, 3000);
+if(n===luckyNumber){document.getElementById('gameMsg').innerText='You win! +N60 added';earn(60)}
+else{document.getElementById('gameMsg').innerText='Wrong! Try again tomorrow'}
+document.getElementById('playBtn').disabled=false;
+setTimeout(function(){document.getElementById('gameArea').style.display='none'},2000);
 }
- var amt=parseInt(document.getElementById('wdAmount').value||'0');
-if(!num||!name||!amt){document.getElementById('wdMsg').innerText='Fill all fields';return}
-if(amt<1000){document.getElementById('wdMsg').innerText='Min is ₦1000';return}
-if(amt>balance){document.getElementById('wdMsg').innerText='You only have ₦'+balance;return}
-balance-=amt;localStorage.setItem('ea_balance',balance);updateUI();
-document.getElementById('wdMsg').innerText='Success! ₦'+amt+' to your '+bank+' '+num+' - You will receive in 24 hours.'}
 function addGoal(){
 var t=document.getElementById('goalInput').value.trim();
 if(!t)return;myGoals.push(t);
 localStorage.setItem('ea_goals',JSON.stringify(myGoals));
-document.getElementById('goalInput').value='';updateUI()}
-updateUI();
-if(localStorage.getItem('ea_name')){
-document.getElementById('headerUser').innerText=localStorage.getItem('ea_name');
-document.getElementById('userName').innerText=localStorage.getItem('ea_name')}
-</script>
- <script>
-function watchAd() {
-  window.open('https://asiafilm.org/4/62ad8a8e75e371066b5e164022fc36a0', '_blank');
-  let btn = document.getElementById('watchBtn');
-  btn.innerText = 'Watching Ad... Wait 15s';
-  btn.disabled = true;
-  setTimeout(function() {
-    earn(20);
-    btn.innerText = 'Watch Ad +₦20';
-    btn.disabled = false;
-  }, 15000);
+document.getElementById('goalInput').value='';updateUI()
 }
-</script>
-<script data-cfasync="false" src="https://bauval.org/14/719ae5f682025b5f5c0b27fb3f2ba5d7"></script>
-</body></html>
+updateUI();
