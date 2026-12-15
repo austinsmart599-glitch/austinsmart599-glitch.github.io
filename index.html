@@ -86,7 +86,6 @@ var l=document.getElementById('goalList');l.innerHTML='';
 myGoals.forEach(function(t){
 var li=document.createElement('li');
 li.style.cssText='background:#fff3e0;padding:10px;margin:5px 0;border-radius:8px';
-else{document.getElementById('liMsg').innerText='Wrong email or password. Signup first.'}}
 function logout(){document.getElementById('headerUser').innerText='';show('page-home')}
 function earn(a){balance+=a;localStorage.setItem('ea_balance',balance);updateUI()}
 function copyRef(){
