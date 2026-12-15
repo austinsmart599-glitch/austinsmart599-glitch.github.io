@@ -22,13 +22,13 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;ma
 
 <div id="page-dash" class="hidden">
 <div class="card"><h3>Welcome, User</h3><p>Your Balance</p><h2 id="dashBalance">₦0</h2>
-<button class="cta" onclick="playGame()">Play Game +₦60</button>
-<button class="secondary" onclick="watchAd()">Watch Ad +₦20</button>
+<button class="cta" onclick="playGame()">Play Game +₦20</button>
+<button class="secondary" onclick="watchAd()">Watch Ad +₦60</button>
 <button class="cta" onclick="show('page-withdraw')">Withdraw - Opay / PalmPay / Moniepoint</button>
 <button class="secondary" onclick="show('page-ref')">Refer & Earn +₦100</button>
 <button onclick="logout()">Logout</button></div>
 <div class="card"><h3>My Goals</h3><input id="goalInput" placeholder="Add goal..."><button class="cta" onclick="addGoal()">+ Add Goal</button><ul id="goalList"></ul></div>
-<div id="gameArea" class="card hidden"><h3>🎮 Game Task</h3><p id="gameMsg">Pick a number 1-3. Guess right = +₦60</p><button onclick="checkGuess(1)">1</button><button onclick="checkGuess(2)">2</button><button onclick="checkGuess(3)">3</button></div>
+<div id="gameArea" class="card hidden"><h3>🎮 Game Task</h3><p id="gameMsg">Pick a number 1-3. Guess right = +₦20</p><button onclick="checkGuess(1)">1</button><button onclick="checkGuess(2)">2</button><button onclick="checkGuess(3)">3</button></div>
 </div>
 
 <div id="page-ref" class="hidden">
@@ -42,71 +42,4 @@ input,select{width:100%;padding:11px;border:1px solid #ddd;border-radius:10px;ma
 <p id="nameBox" style="color:green;font-weight:700"></p>
 <input id="wdName" placeholder="Your Full Name">
 <input id="wdAmount" type="number" placeholder="Amount (Min ₦1000)">
-<button class="cta" onclick="doWithdraw()">Request Withdraw</button><p id="wdMsg"></p>
-<button onclick="show('page-dash')">Back</button></div>
-</div>
-
-<script>
-var ADSTERRA_SMARTLINK = "https://asiafilm.org/4/62ad8a8e75e371066b5e164022fc36a0";
-var PAYSTACK_KEY = "PASTE_YOUR_PAYSTACK_PUBLIC_KEY_HERE";
-
-function show(id){
-['page-home','page-dash','page-ref','page-withdraw'].forEach(function(p){document.getElementById(p).classList.add('hidden')});
-document.getElementById(id).classList.remove('hidden');window.scrollTo(0,0);
-}
-var balance=parseInt(localStorage.getItem('ea_balance')||'0');
-var myGoals=JSON.parse(localStorage.getItem('ea_goals')||'[]');
-var luckyNumber=0;
-function updateUI(){
-document.getElementById('dashBalance').innerText='₦'+balance;
-document.getElementById('wdBalance').innerText='₦'+balance;
-var l=document.getElementById('goalList');l.innerHTML='';
-myGoals.forEach(function(t){var li=document.createElement('li');li.innerText=t;l.appendChild(li)});
-}
-function logout(){show('page-home')}
-function earn(a){balance+=a;localStorage.setItem('ea_balance',balance);updateUI();alert('+₦'+a+' added! Balance: ₦'+balance)}
-function copyRef(){
-var link=location.href+'?ref='+Date.now();
-navigator.clipboard.writeText(link);
-document.getElementById('refMsg').innerText='Link copied: '+link;
-}
-function watchAd(){
-window.open(ADSTERRA_SMARTLINK,'_blank');
-alert('Watch the ad for 10 seconds, then come back. Your +₦20 will be added.');
-setTimeout(function(){earn(20)},10000);
-}
-function playGame(){
-luckyNumber=Math.floor(Math.random()*3)+1;
-document.getElementById('gameArea').classList.remove('hidden');
-document.getElementById('gameMsg').innerText='Pick a number 1-3. Guess right = +₦60';
-}
-function checkGuess(n){
-if(n===luckyNumber){document.getElementById('gameMsg').innerText='You win! +₦60 added';earn(60)}
-else{document.getElementById('gameMsg').innerText='Wrong! Try again'}
-}
-function checkName(){
-var num=document.getElementById('wdNumber').value;
-var bank=document.getElementById('wdBank').value;
-var box=document.getElementById('nameBox');
-if(num.length>=10){box.innerText='Account: '+num+' ('+bank+') - Type your name below to confirm';}else{box.innerText=''}
-}
-function doWithdraw(){
-var bank=document.getElementById('wdBank').value;
-var num=document.getElementById('wdNumber').value;
-var name=document.getElementById('wdName').value;
-var amt=parseInt(document.getElementById('wdAmount').value||'0');
-if(!num||!name||!amt){document.getElementById('wdMsg').innerText='Fill all fields';return}
-if(amt<1000){document.getElementById('wdMsg').innerText='Min is ₦1000';return}
-if(amt>balance){document.getElementById('wdMsg').innerText='You only have ₦'+balance;return}
-balance-=amt;localStorage.setItem('ea_balance',balance);updateUI();
-document.getElementById('wdMsg').innerText='Success! ₦'+amt+' to '+name+' ('+bank+' '+num+') - Admin will send it.';
-}
-function addGoal(){
-var t=document.getElementById('goalInput').value.trim();
-if(!t)return;myGoals.push(t);localStorage.setItem('ea_goals',JSON.stringify(myGoals));
-document.getElementById('goalInput').value='';updateUI()
-}
-updateUI();
-</script>
-</body>
-</html>
+<button class="cta" onclick="doWithdraw()">Request Withdraw</button><p id="wd
