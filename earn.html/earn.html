@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html>
+<head><meta name="google-site-verification" content="sGroox5JeMlbkFcdgf8ZfNX9G6hrvTrwLGaNYPpu8V0" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Everyday Aims - Earn Daily</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:'Segoe UI',Arial;background:#f4f6fb;margin:0;color:#222}
+.top{background:linear-gradient(135deg,#ff9800,#ff5722);color:white;padding:28px 18px 40px;text-align:center;border-radius:0 0 25px 25px}
+.top h1{margin:0;font-size:30px}
+.top p{opacity:.9;margin:8px 0 0}
+.wrap{padding:15px;max-width:480px;margin:-18px auto 0}
+.card{background:white;border-radius:18px;padding:18px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.07)}
+.balance-card{background:linear-gradient(135deg,#1e293b,#0f172a);color:white;text-align:center}
+.balance-card h2{font-size:34px;margin:8px 0}
+button{width:100%;padding:14px;border:0;border-radius:12px;font-weight:800;font-size:15px;margin:6px 0;cursor:pointer}
+.cta{background:#ff9800;color:white}
+.green{background:#16a34a;color:white}
+.blue{background:#2563eb;color:white}
+.dark{background:#1e293b;color:white}
+.light{background:#eef2ff;color:#1e293b}
+input,select{width:100%;padding:13px;border:1.5px solid #e5e7eb;border-radius:12px;margin:6px 0;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.badge{background:#fef3c7;color:#92400e;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:700;display:inline-block}
+.small{font-size:13px;color:#666;line-height:1.5}
+.center{text-align:center}
+</style>
+</head>
+<body>
+
+<div id="page-home">
+<div class="top"><h1>🎯 Everyday Aims</h1><p>Earn by completing simple tasks everyday.</p></div>
+<div class="wrap">
+<div class="card center"><h2>Welcome 👋</h2><p class="small">Play Game, Watch Ads, Refer Friends & Withdraw to Opay, PalmPay or Moniepoint.</p><span class="badge">🔥 1 Try Game Per Day - 24 Hours</span><br><br>
+<button class="cta" onclick="document.getElementById('page-home').style.display='none';document.getElementById('page-dash').style.display='block';window.scrollTo(0,0)">Get Started →</button>
+<button class="light" onclick="document.getElementById('page-home').style.display='none';document.getElementById('page-dash').style.display='block';window.scrollTo(0,0)">Login / Continue</button>
+</div>
+<div class="card center"><p class="small"><b>Play Game +₦20</b> • <b>Watch Ad +₦60</b> • <b>Refer +₦100</b><br>Min Withdraw ₦1000</p></div>
+</div>
+</div>
+
+<div id="page-dash" style="display:none">
+<div class="top"><h1>Dashboard</h1><p>Welcome back, User 👋</p></div>
+<div class="wrap">
+<div class="card balance-card"><span>Your Balance</span><h2 id="dashBalance">₦0</h2><span class="badge">✅ Active Today</span></div>
+
+<div class="card"><h3 style="margin:0 0 10px">💰 Earn Tasks</h3>
+<button class="cta" onclick="document.getElementById('gameArea').style.display='block';checkGameLock();window.scrollTo(0,0)">🎮 Play Game +₦20</button>
+<button class="green" onclick="window.open('https://asiafilm.org/4/62ad8a8e75e371066b5e164022fc36a0','_blank');alert('Watch ad 10 secs, +₦60 coming');setTimeout(function(){var b=parseInt(localStorage.getItem('ea_balance')||'0')+60;localStorage.setItem('ea_balance',b);location.reload()},10000)">📺 Watch Ad +₦60</button>
+<button class="blue" onclick="document.getElementById('page-dash').style.display='none';document.getElementById('page-ref').style.display='block';window.scrollTo(0,0)">👥 Refer & Earn +₦100</button>
+<button class="dark" onclick="document.getElementById('page-dash').style.display='none';document.getElementById('page-withdraw').style.display='block';window.scrollTo(0,0)">💳 Withdraw - Opay / PalmPay / Moniepoint</button>
+</div>
+
+<div id="gameArea" class="card" style="display:none"><h3>🎮 Game Task - 1 Try Per Day</h3><p id="gameMsg" class="small">Pick a number 1-3. You have only 1 try today! Guess right = +₦20</p>
+<div class="grid"><button class="blue" onclick="playGame(1)">1</button><button class="blue" onclick="playGame(2)">2</button><button class="blue" onclick="playGame(3)">3</button></div>
+<p id="gameLockMsg" style="color:#dc2626;font-weight:800;font-size:13px"></p>
+<button class="light" onclick="document.getElementById('gameArea').style.display='none'">Close Game</button></div>
+
+<div class="card"><h3 style="margin:0 0 10px">🎯 My Goals</h3><input id="goalInput" placeholder="Add a goal for today..."><button class="cta" onclick="addGoal()">+ Add Goal</button><ul id="goalList"></ul></div>
+
+<div class="card center"><button class="light" onclick="document.getElementById('page-dash').style.display='none';document.getElementById('page-home').style.display='block';window.scrollTo(0,0)">Logout</button></div>
+</div>
+</div>
+
+<div id="page-ref" style="display:none">
+<div class="top"><h1>Refer & Earn</h1><p>Earn +₦100 per friend</p></div>
+<div class="wrap"><div class="card center"><h3>Share Your Link</h3><p class="small">When your friend joins with your link, you get +₦100.</p>
+<button class="green" onclick="copyRef()">📋 Copy Referral Link</button><p id="refMsg" class="small"></p>
+<button class="light" onclick="document.getElementById('page-ref').style.display='none';document.getElementById('page-dash').style.display='block'">← Back to Dashboard</button></div></div>
+</div>
+
+<div id="page-withdraw" style="display:none">
+<div class="top"><h1>Withdraw</h1><p>Fast payout to your bank</p></div>
+<div class="wrap"><div class="card"><p>Balance: <b id="wdBalance">₦0</b></p>
+<label>Bank</label><select id="wdBank"><option>Opay</option><option>PalmPay</option><option>Moniepoint</option></select>
+<label>Phone / Account Number</label><input id="wdNumber" type="tel" placeholder="e.g. 0803..." oninput="document.getElementById('nameBox').innerText=this.value.length>=10?'Account: '+this.value+' ('+document.getElementById('wdBank').value+')':''">
+<p id="nameBox" style="color:#16a34a;font-weight:800;font-size:13px"></p>
+<label>Your Full Name</label><input id="wdName" placeholder="Your Full Name">
+<label>Amount (Min ₦1000)</label><input id="wdAmount" type="number" placeholder="1000">
+<button class="cta" onclick="doWithdraw()">Request Withdraw</button><p id="wdMsg" style="font-weight:700"></p>
+<button class="light" onclick="document.getElementById('page-withdraw').style.display='none';document.getElementById('page-dash').style.display='block'">← Back to Dashboard</button></div></div>
+</div>
+
+<script>
+var bal=parseInt(localStorage.getItem('ea_balance')||'0');
+var goals=JSON.parse(localStorage.getItem('ea_goals')||'[]');
+function refresh(){
+try{
+document.getElementById('dashBalance').innerText='₦'+bal;
+document.getElementById('wdBalance').innerText='₦'+bal;
+var l=document.getElementById('goalList');l.innerHTML='';
+goals.forEach(function(t){var li=document.createElement('li');li.innerText=t;l.appendChild(li)});
+}catch(e){}
+}
+function addMoney(a){bal+=a;localStorage.setItem('ea_balance',bal);refresh();alert('+₦'+a+' added! Balance: ₦'+bal)}
+function isLocked(){
+var last=parseInt(localStorage.getItem('ea_last_play_time')||'0');
+return last && (Date.now()-last < 24*60*60*1000);
+}
+function checkGameLock(){
+if(isLocked()){
+document.getElementById('gameMsg').innerText='You already played today! Come again tomorrow.';
+document.getElementById('gameLockMsg').innerText='⏰ Locked for 24 Hours - 1 try per day';
+}
+}
+function playGame(pick){
+if(isLocked()){
+document.getElementById('gameMsg').innerText='You already played today! Come again tomorrow.';
+document.getElementById('gameLockMsg').innerText='⏰ Locked for 24 Hours - 1 try per day';
+return;
+}
+localStorage.setItem('ea_last_play_time',Date.now());
+var lucky=Math.floor(Math.random()*3)+1;
+if(pick===lucky){addMoney(20);document.getElementById('gameMsg').innerText='🎉 You win! +₦20 added. Come again tomorrow!';}
+else{document.getElementById('gameMsg').innerText='❌ Wrong Guessing! The number was '+lucky+'. Come again tomorrow!';}
+document.getElementById('gameLockMsg').innerText='⏰ Locked for 24 Hours - 1 try per day';
+}
+function copyRef(){
+var l=location.href+'?ref='+Date.now();
+try{navigator.clipboard.writeText(l);}catch(e){}
+document.getElementById('refMsg').innerText='Link copied: '+l+' Share it - you get +₦100 per friend!';
+}
+function doWithdraw(){
+var bank=document.getElementById('wdBank').value;
+var num=document.getElementById('wdNumber').value;
+var name=document.getElementById('wdName').value;
+var amt=parseInt(document.getElementById('wdAmount').value||'0');
+if(!num||!name||!amt){document.getElementById('wdMsg').innerText='❌ Fill all fields';return}
+if(amt<1000){document.getElementById('wdMsg').innerText='❌ Min is ₦1000';return}
+if(amt>bal){document.getElementById('wdMsg').innerText='❌ You only have ₦'+bal;return}
+bal-=amt;localStorage.setItem('ea_balance',bal);refresh();
+document.getElementById('wdMsg').innerText='✅ Success! ₦'+amt+' to '+name+' ('+bank+' '+num+') - Admin will send it.';
+}
+function addGoal(){
+var t=document.getElementById('goalInput').value.trim();
+if(!t)return;goals.push(t);localStorage.setItem('ea_goals',JSON.stringify(goals));
+document.getElementById('goalInput').value='';refresh();
+}
+refresh();
+</script>
+<script data-cfasync="false" src="https://bauval.org/14/719ae5f682025b5f5c0b27fb3f2ba5d7"></script>
+</body>
+</html>
