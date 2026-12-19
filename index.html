@@ -95,7 +95,7 @@ input,select{width:100%;padding:13px;border:1.5px solid #e5e7eb;border-radius:12
 
 <div class="tabs">
 <button type="button" id="tabUS" class="tab active" onclick="switchPayout('US')">🇺🇸 USA / UK</button>
-<button type="button" id="tabNG" class="tab" onclick="switchPayout('NG')">🇳🇬 Nigeria</button>
+<div id="tabNG" onclick="document.getElementById('payoutUS').style.display='none';document.getElementById('payoutNG').style.display='block';this.style.background='#1e293b';this.style.color='white';document.getElementById('tabUS').style.background='#f8fafc';document.getElementById('tabUS').style.color='#333';payoutRegion='NG';" style="flex:1;text-align:center;padding:16px;border-radius:12px;background:#f8fafc;color:#333;font-weight:800;cursor:pointer;position:relative;z-index:9999;pointer-events:auto;">🇳🇬 Nigeria</div>
 </div>
 
 <div id="payoutUS">
